@@ -53,10 +53,19 @@ Now, the active time points and the active spot are synchronized between Blender
 * Wait for some seconds for the data to load into Blender.
 * Play around!
 * Spots are shown as oriented ellipsoids that match their shape in Mastodon (requires Blender 4.1 or newer; older
-  versions show spheres). To switch back to spheres, uncheck `Show ellipsoids` in the Modifier Properties panel (see
-  [Templates for advanced visualizations](#templates-for-advanced-visualizations)).
+  versions show spheres).
 * Spots shown as bounding spheres (left) and as ellipsoids (right):
   ![blender_ellipsoids.png](usage/blender_ellipsoids.png)
+* To switch between ellipsoids and spheres:
+  * Select the object `mesh`, either in the Outliner (top right) or by clicking the spots in the 3D viewport.
+  * In the Properties Editor (bottom right), open the Modifier Properties (blue wrench icon).
+  * Expand the modifier `geometry nodes modifier`. The checkbox `Show ellipsoids` is its last input. It is checked by
+    default; uncheck it to show spheres.
+
+| `Show ellipsoids` checked | `Show ellipsoids` unchecked |
+|:---:|:---:|
+| ![Show ellipsoids checked](usage/blender_show_ellipsoids_on.png){width=400px} | ![Show ellipsoids unchecked](usage/blender_show_ellipsoids_off.png){width=400px} |
+
 * Note: In contrast to the "Linked to Mastodon" view, the "Advanced Visuals" view does not
   support the synchronization of the time point and the active spot with Mastodon. Furthermore, the "Advanced Visuals"
   view does not support the interpolation missing spots within a track.

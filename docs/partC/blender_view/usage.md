@@ -52,6 +52,11 @@ Now, the active time points and the active spot are synchronized between Blender
   visualization. ![blender_advanced_visuals.png](usage/blender_advanced_visuals.png)
 * Wait for some seconds for the data to load into Blender.
 * Play around!
+* Spots are shown as oriented ellipsoids that match their shape in Mastodon (requires Blender 4.1 or newer; older
+  versions show spheres). To switch back to spheres, uncheck `Show ellipsoids` in the Modifier Properties panel (see
+  [Templates for advanced visualizations](#templates-for-advanced-visualizations)).
+* Spots shown as bounding spheres (left) and as ellipsoids (right):
+  ![blender_ellipsoids.png](usage/blender_ellipsoids.png)
 * Note: In contrast to the "Linked to Mastodon" view, the "Advanced Visuals" view does not
   support the synchronization of the time point and the active spot with Mastodon. Furthermore, the "Advanced Visuals"
   view does not support the interpolation missing spots within a track.
@@ -92,6 +97,8 @@ enable or disable spheres and tracks, adjusting Sphere Radius and Resolution, an
 create more deformed sphere shapes if desired. The Time Size Falloff option allows spheres to gradually shrink spheres
 over time. Additional parameters such as Track Length (incoming and outgoing), Track Width, and Interpolation Resolution
 can also be defined. An easy-to-use cropping functionality can also be accessed at the bottom of the panel.
+When the data is imported, a `Show ellipsoids` option is added to this panel (Blender 4.1 or newer). It is enabled by
+default and shows the spots as oriented ellipsoids; uncheck it to show spheres again.
 
 * ![blender_template.png](usage/blender_template.png)
 * Visualization options provided by the custom ‘default_empty.blend’ file. The Modifier Properties panel (located in the
@@ -114,7 +121,8 @@ trajectory tails with Geometry Nodes and Shader Nodes and compositing the final 
 
 * Menu Location: `Window > Blender Views > Export CSV for Blender`
 * Exports the current spot data to a CSV file. The CSV file contains the spot IDs, the spot labels, the time point, the
-  x, y, z coordinates, the radius of the spot and potential tag and feature values. The CSV file, which is created by
+  x, y, z coordinates, the radius of the spot, the six independent entries of the spot covariance matrix
+  (`cxx, cxy, cxz, cyy, cyz, czz`, describing the ellipsoid shape) and potential tag and feature values. The CSV file, which is created by
   this command, is the same file that is used with `Blender View (Advanced Visuals)`.
 * To import the CSV file into Blender manually, the script [read_csv.py](https://github.com/mastodon-sc/mastodon-blender-view/blob/master/src/main/resources/csv/read_csv.py) can be used.
 
